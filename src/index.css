@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-red: #E63946;
+  --color-soft-pink: #FFB3C6;
+  --color-light-pink: #FFD6E0;
+  --color-pure-white: #FFFFFF;
+  
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-script: "Dancing Script", cursive;
+  --font-sans: "Outfit", system-ui, -apple-system, sans-serif;
+
+  --animate-heart-float: heart-float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-float-slow: float-slow 8s ease-in-out infinite;
+  --animate-fade-in-up: fade-in-up 0.8s ease-out forwards;
+}
+
+@keyframes heart-float {
+  0% {
+    transform: translateY(100vh) scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-10vh) scale(1) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: .8;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(2deg);
+  }
+}
+
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FFD6E0;
+}
+::-webkit-scrollbar-thumb {
+  background: #FFB3C6;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E63946;
+}
+
+/* Root sizing reset to remove Vite's default template bounds */
+#root {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  min-height: 100vh !important;
+  text-align: left !important;
+}
+
+/* Paper lined structure helper */
+.paper-line {
+  background-image: linear-gradient(#FFB3C6 1px, transparent 1px);
+  background-size: 100% 2.5rem;
+}
+
+/* Glassmorphism utility */
+.glass-card {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 8px 32px 0 rgba(230, 57, 70, 0.08);
+}
+
+.glass-card-darker {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 10px 40px 0 rgba(230, 57, 70, 0.12);
+}
+
+/* Custom Rose Gradient Background */
+.bg-rose-gradient {
+  background: linear-gradient(135deg, #E63946 0%, #FFB3C6 50%, #FFD6E0 100%);
+}
+
+.bg-rose-gradient-soft {
+  background: linear-gradient(135deg, #FFD6E0 0%, #FFB3C6 100%);
+}
+
+/* Mobile tap highlights */
+button, input, textarea {
+  -webkit-tap-highlight-color: transparent;
+}
